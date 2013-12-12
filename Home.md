@@ -1,3 +1,6 @@
 Welcome to the hyperion wiki!
 
-[[Developer information|Welcome-to-Hercules]]
+[[Build information|Compilers-and-host-systems]]
+<br>
+[[For developers|Welcome-to-Hercules]]
+<br>
