@@ -3,7 +3,7 @@ You have messed up your clone of the repository if github rejects "git push".  T
 
 See [gihub help](https://help.github.com/articles/dealing-with-non-fast-forward-errors) and [perils of rebasing](http://git-scm.com/book/en/Git-Branching-Rebasing#The-Perils-of-Rebasing).
 
-Note this quote in particular:
+Note this quote from the second link in particular:
 
 > **Do not rebase commits that you have pushed to a public repository.**
 
