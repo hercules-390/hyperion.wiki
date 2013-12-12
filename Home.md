@@ -1,3 +1,3 @@
 Welcome to the hyperion wiki!
 
-[Developer information](Welcome-to-Hercules)
+<a href="Welcome-to-Hercules">Developer information</a>
