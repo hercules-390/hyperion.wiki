@@ -63,6 +63,12 @@ The FreeBSD ports collection contains a patch to build Hercules 3.09, but that p
 Perhaps it should be.
 
 The major patch is to delete `ltdl.c` from `Makefile.in` as FreeBSD uses the standard unix dynamic loader. 
+
+Libtools: **Just say no!**
+## Raspberry Pi
+There are reports of successful builds of unspecified releases.
+You really have to be an enthusiast to pursue this with the current raspberry hardware (2013).
+And have time on your hands.
 ## Solaris
 There has been no Solaris activity for quite a while.
 The status is unknown.
