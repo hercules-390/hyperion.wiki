@@ -1,4 +1,3 @@
-
 # Supported environments
 The operating systems on which the Hyperion repository can be built and run are Linux, Mac, and Windows.
 
@@ -56,7 +55,7 @@ The operating systems on which the Hyperion repository can be built and run are 
 While there may be conditional C to support the following environments, they are not known to build;
 some are known not to build.
 ## Cygwin
-Cygwin was the original development environment, but it is no longer supported though we try not to anything  to break it.
+Cygwin was the original development environment, but it is no longer supported though we try not to do anything to break it.
 ## FreeBSD
 Hyperion does not build on FreeBSD 9.1.
 
