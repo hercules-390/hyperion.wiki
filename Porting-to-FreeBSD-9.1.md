@@ -9,7 +9,7 @@ By far the largest patch is to `configure.ac`.
 Thus to make FreeBSD build Hyperion right out of he box requires changes to the repository, but
 changes are also needed to cope with non-portable constructs that have sneaked in since the 3.09 fork.
 
-Readers who are politically correct are advised to avert their eyes.
+Readers who have leanings towards political correctness are advised to avert their eyes.
 
 # Blow-by-blow acount.
 This is the list of modules and stuff I had to deal with.
