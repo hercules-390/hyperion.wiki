@@ -57,7 +57,7 @@ some are known not to build.
 ## Cygwin
 Cygwin was the original development environment, but it is no longer supported though we try not to do anything to break it.
 ## FreeBSD
-Hyperion does not build on FreeBSD 9.1.
+Hyperion does not build on FreeBSD 9.1; it does not even configure at the 2013-12-16 level.
 
 The FreeBSD ports collection contains a patch to build Hercules 3.09, but that patch has not been rolled into the Hyperion repository.
 Perhaps it should be.
