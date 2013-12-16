@@ -16,3 +16,8 @@ Essentially in the sequence they were discovered by fixing one thing and then sl
 The configuration of IPv6 was severely broken; also for OS/X, though OS/X could configure with less change than FreeBSD; still, the FreeBSD changes did not break OS/X.
 ## hscutil.c
 Portability issue with `setcockopt()` second argument caused compile error.
+Fixed by following the man page.
+## hostinfo.c
+Lots of undefined mib names.
+Fixed by making the calls conditional on the manifest constants being defined in the preprocessor sense.
+This would break if the mib names became an enum, as they ought to be, but the whole module is futile.
