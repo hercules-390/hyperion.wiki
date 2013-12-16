@@ -9,6 +9,8 @@ By far the largest patch is to `configure.ac`.
 Thus to make FreeBSD build Hyperion right out of he box requires changes to the repository, but
 changes are also needed to cope with non-portable constructs that have sneaked in since the 3.09 fork.
 
+Readers who are politically correct are advised to avert their eyes.
+
 # Blow-by-blow acount.
 This is the list of modules and stuff I had to deal with.
 Essentially in the sequence they were discovered by fixing one thing and then slugging on to the next error.
@@ -21,3 +23,14 @@ Fixed by following the man page.
 Lots of undefined mib names.
 Fixed by making the calls conditional on the manifest constants being defined in the preprocessor sense.
 This would break if the mib names became an enum, as they ought to be, but the whole module is futile.
+## hthreads.c
+ENOTRECOVERABLE and EOWNERDEAD are not defined in FreeBSD 9.1.
+This module also has trouble with `printf()` strings since thread IDs are not integers, but pointers.
+## hmacros.h
+For systems that have no `gettid()` but do have `syscall()` the band aid is to try the system call SYS_gettid.
+
+<pre>
+hmacros.h:793:  #define  gettid()         ((pid_t)(syscall(SYS_gettid)))
+</pre>
+
+This is the most outrageous piece of code I've ever seen.
