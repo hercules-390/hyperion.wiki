@@ -7,7 +7,7 @@ An operating system running under Hercules accesses the network via a System/360
 The channel-to-channel adapter was an integrated adapter in System/360 and /370;
 it has two bus and tag interfaces that connect to the channels of two systems. 
 <p>
-On ESCON and later, a CTC is imlemented by an optic fibre from one system (channel director) to another; the 
+On ESCON and later, a CTC is imlemented by an optic fibre from one channel to another; the 
 protocol is implemented at the IOCP level.
 The fibre has to be installed even for CTCs between LPARs.
 <p>
@@ -25,5 +25,40 @@ The LAN control station was an outboard (separate box) adapter that usually conn
 <li>Queued direct I/O to an ethernet adapter.
 Queued direct I/O is an IBM proprietary undocumented interface, even the instructions are not documented, though z/Linux shows examples of use.
 </ul>
+# tun/tap interface on unixen
+The tun interface creates a character special device file that reads and writes packets to a network interface at the IP level.
+The tap interface does the same, but with ethernet frames.
+Exactly how this is implemented is different for each unix variant.
 
-See also: [z/OS networking](http://pic.dhe.ibm.com/infocenter/zos/v1r12/index.jsp?topic=%2Fcom.ibm.zos.r12.halz002%2Fgatewayfunctions.htm)
+A preconfigured interface is a special character file that has been set up permanetly prior to starting Hercules.
+Not all unixen support this.
+
+## FreeBSD
+Creating a tun interface by `ifconfig tun<n> create` also creates a corresponding `/dev/tun<n>` special character file.
+Ownership of the character special file can be transferred by `chown`.
+Thus, a preconfigured device can be created without additional software and no programming is required to activate the tunnel.
+
+**But**, as of release 9.1 the network interface loses the IP address when the corresponding special character file is closed.
+
+FreBSD supports a similar tap interface, but only root can open such a special device unless the system configuration variable `net.link.tap.user_open` is set to a nonzero value.
+
+FreeBSD also supports tun/tap cloning. 
+That is, opening `/dev/tun` or `/dev/tap` will create the next lowest numbered interface.
+## Linux
+The linux implementation creates a tun/tap interface by opening `/dev/tun` and issuing `ioctl()` to select tun or tap.
+Configuration of IP addresses are also done via `ioctl()`.
+
+Use `openvpn` to create a permanent network interface.
+To access the interface, the special device file `/dev/net/tun` must be opened and the desired interface selected by `ioctl()`.
+
+<code>
+openvpn --mktun --dev tun0 --group hercules
+</code>
+
+## OS/X
+
+# References
+
+[z/OS networking](http://pic.dhe.ibm.com/infocenter/zos/v1r12/index.jsp?topic=%2Fcom.ibm.zos.r12.halz002%2Fgatewayfunctions.htm)
+<br>
+[Hercules TCP/IP documentation for Linux](http://hercules-390.github.io/html/herctcp.html)
