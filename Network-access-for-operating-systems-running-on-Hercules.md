@@ -15,6 +15,23 @@ Hercules supports three device managers for a channel-to-channel adapter for var
 <dl>
 <dt>CTCT</dt><dd>Connect to another CTCT in another Hercules instance. 
 <dt>CTCI<dd>Connect to a host network interface using the original TCP/IP (Wiscnet) stack-to-stack protocol.
+Each record on the CTC contains a block of IP frames.
+<br>
+<pre>
+struct blkpfx
+{
+   unsigned short blksize;    /* BE!  Block length inclusive of self */
+   /* Logical record begins here                                     */
+   struct record
+   {
+      unsigned short lrecl;           /* BE!  Inclusive of self      */
+      unsigned char netid[2];         /* = x'0800'                   */
+      unsigned char unused[2];
+   } record;
+   /* lrecl-6 bytes data here                                        */
+   /* Repeat struct record to blksize                                */
+};
+</pre>
 <dt>PPP<dd>Create an MPCPTP type of connection to another instance of the z/OS communications manager.
 </dl>
 <li>Lan Control Station.
