@@ -73,6 +73,11 @@ To access the interface, the special device file `/dev/net/tun` must be opened a
 openvpn --mktun --dev tun0 --group hercules
 </code>
 
+FreBSD 9.1 has a bug/quirk/feature whereby root can indirectly create an interface and the corresponding special device file by `stat` of the device file.
+Thus, do not use `ls /dev/tun1` to check the exisence of the device file; it will be created if it does
+not exist.
+Use `ls /dev/tun*` instead or list from an unprivileged user.
+
 ## OS/X
 
 # References
