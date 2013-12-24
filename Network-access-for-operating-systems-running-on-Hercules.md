@@ -58,7 +58,7 @@ Thus, a preconfigured device can be created without additional software and no p
 **But**, as of release 9.1 the network interface loses the IP address when the corresponding special character file is closed.
 
 FreBSD supports a similar tap interface, but only root can open such a special device unless the system configuration variable `net.link.tap.user_open` is set to a nonzero value.
-Note, however, that this system control exists only when the `tap` device driver has been loaded by the kernel, so it may not be possible to set it intil a `tap` interface is defined.
+Note, however, that this system control exists only when the `tap` device driver has been loaded by the kernel, so it may not be possible to set it until a `tap` interface is defined.
 
 FreeBSD also supports tun/tap cloning. 
 That is, opening `/dev/tun` or `/dev/tap` will create the next lowest numbered interface.
