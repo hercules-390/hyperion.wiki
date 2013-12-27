@@ -51,9 +51,11 @@ The operating systems on which the Hyperion repository can be built and run are 
     <td></td>
   </tr>
 </table> 
-# Unsupported environments
+# Unsupported environments as far as building from this repository is concerned
 While there may be conditional C to support the following environments, they are not known to build;
 some are known not to build.
+
+That said, there are packages of prebuilt Hercules for many platforms.
 ## Cygwin
 Cygwin was the original development environment, but it is no longer supported though we try not to do anything to break it.
 ## FreeBSD
