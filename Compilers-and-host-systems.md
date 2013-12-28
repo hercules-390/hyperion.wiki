@@ -24,25 +24,25 @@ The operating systems on which the Hyperion repository can be built and run are 
     <td></td>
     <td></td>
     <td></td>
-    <td></td>
+    <td>VS2008</td>
   </tr>
   <tr class="tg-even">
     <td></td>
     <td></td>
     <td></td>
-    <td></td>
+    <td>VS2010</td>
   </tr>
   <tr>
     <td></td>
     <td></td>
     <td></td>
-    <td></td>
+    <td>VS2012</td>
   </tr>
   <tr class="tg-even">
     <td></td>
     <td></td>
     <td></td>
-    <td></td>
+    <td>VS2013</td>
   </tr>
   <tr>
     <td></td>
