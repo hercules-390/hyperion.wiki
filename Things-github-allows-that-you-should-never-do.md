@@ -21,7 +21,11 @@ there are no other portable manifest constants.
 (Sure, Linux has `SOL_TCP`, but others do not.)
 
 So where do you find out what is portable and what is not?
-The FreeBSD and Linux man pages are good at showing standards compliance, with Linux often being more informative.
+
+The standard that Hercules developers are encouraged to adhere to is the
+<a href="http://pubs.opengroup.org/onlinepubs/9699919799/nframe.html">Single UNIX Specification</a> published by the Open Group.  A personal use copy can be downloaded from: <a href="http://pubs.opengroup.org/onlinepubs/9699919799/download/">http://pubs.opengroup.org/onlinepubs/9699919799/download/</a>.
+
+The FreeBSD and Linux man pages are also good at showing standards compliance, with Linux often being more informative.
 
 Contrast these sections of setsockopt from FreeBSD 9.1:
 
@@ -38,5 +42,5 @@ CONFORMING TO
 </pre>
 
 However, if you want the formal standard, you will have to stump up money as far as POSIX is concerned (IEEE or ISO).
-X/Open are more lenient.
-<a href="http://pubs.opengroup.org/onlinepubs/7908799/index.html">See the single UNIX specification<a>.
+X/Open are more lenient. See the
+<a href="http://pubs.opengroup.org/onlinepubs/9699919799/nframe.html">Single UNIX Specification<a>.
