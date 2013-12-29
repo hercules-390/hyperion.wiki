@@ -39,7 +39,7 @@ struct blkpfx
    /* Repeat struct record to blksize                                */
 };
 </pre>
-The payload data contains an IP datagram; the first starts eight bytes from the start of the data received.
+The payload data contains an IP datagram; the first starts eight bytes from the start of the data read from the channel.
 <dt>PPP<dd>Create an MPCPTP type of connection to another instance of the z/OS communications manager.
 </dl>
 <li>Lan Control Station.
