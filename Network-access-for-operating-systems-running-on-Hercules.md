@@ -15,6 +15,13 @@ Hercules supports three device managers for a channel-to-channel adapter for var
 <dl>
 <dt>CTCT</dt><dd>Connect to another CTCT in another Hercules instance. 
 <dt>CTCI<dd>Connect to a host network interface using the original TCP/IP (Wiscnet) stack-to-stack protocol.
+The CTCI device requires a pair of CC devices at an even/odd device number.
+
+The even device is the write channel; packets destined for the network should be written to that channel.
+
+The odd device is the read channel; packets destined for the System/360 can be read from this channel.
+The program should put up a read; the host is not alerted by an attention interrupt to the arrival of a datagram.
+
 Each record on the CTC contains a block of IP frames.
 <br>
 <pre>
