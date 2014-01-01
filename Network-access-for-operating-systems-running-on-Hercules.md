@@ -71,6 +71,9 @@ Note, however, that this system control exists only when the `tap` device driver
 FreeBSD also supports tun/tap cloning. 
 That is, opening `/dev/tun` or `/dev/tap` will create the next lowest numbered interface.
 
+IP forwarding is specified by `gateway_enable="YES"` in `/etc/rc.conf`.
+The system control `net.inet.ip.forwarding` should be set to 1 as a result.
+
 FreBSD 9.1 has a bug/quirk/feature whereby root can indirectly create an interface and the corresponding special device file by `stat` of the device file.
 Thus, do not use `ls /dev/tun1` to check the exisence of the device file; it will be created if it does
 not exist.
