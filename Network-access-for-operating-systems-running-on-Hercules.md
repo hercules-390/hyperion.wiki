@@ -92,6 +92,25 @@ openvpn --mktun --dev tun0 --group hercules
 
 ## OS/X
 
+# Configuring the network for tun (IP level)
+## IP addresses
+Use the `ifconfig` command to configure the `tun<n>` network interface; the exact syntax depends on your unix dialect.
+You will supply two IP addresses, the first being the IP address of the network interface, the second being the IP address of the host running under hercules.
+The first IP address must be in the same subnet as one of your real network interfaces (_e.g.,_ eth0); the other can be in the same subnet as the other end of the tunnel, or it can be in a subnet of its own.
+Routing is different for the two cases.
+## Routing
+### Both ends of the tunnel in same subnet
+You need proxy arp for this to work.
+IP forwarding does harm, but it is probably not necessary.
+What you must **not** do is to define a route to the host end of the tunnel.
+
+No other system need configuration changes in this case.
+### Host end of tunnel in private subnet
+Here you must use IP forwarding and configure a route on all systems that are to access the operating system at the other end of the tunnel.
+You need not activate proxy arp.
+
+
+
 # References
 
 [z/OS networking](http://pic.dhe.ibm.com/infocenter/zos/v1r12/index.jsp?topic=%2Fcom.ibm.zos.r12.halz002%2Fgatewayfunctions.htm)
