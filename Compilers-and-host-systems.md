@@ -15,7 +15,7 @@ Several other distributions and dialects provide pre-packaged Hercules binaries.
   <tr >
     <td>Compiler</td>
     <td>gcc</td>
-    <td>gcc clang</td>
+    <td>gcc</td>
     <td>clang</td>
     <td>msvc </td>
   </tr>
@@ -33,6 +33,7 @@ Several other distributions and dialects provide pre-packaged Hercules binaries.
     <td></td>
     <td></td>
   </tr>
+<!--
   <tr>
     <td></td>
     <td></td>
@@ -54,6 +55,7 @@ Several other distributions and dialects provide pre-packaged Hercules binaries.
     <td></td>
     <td></td>
   </tr>
+  -->
 </table> 
 # Unsupported environments as far as building from this repository is concerned
 While there may be conditional C to support the following environments, they are not known to build;
