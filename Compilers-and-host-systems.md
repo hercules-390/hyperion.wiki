@@ -1,50 +1,54 @@
 # Supported environments
-The operating systems on which the Hyperion repository can be built and run are Linux, Mac, and Windows.
+The operating systems on which the Hyperion repository can be built without additional patches and run are 
+Linux, FreeBSD, Mac, and Windows.
+Several other distributions and dialects provide pre-packaged Hercules binaries. 
 
-<style type="text/css">
-.tg-left { text-align: left; } .tg-right { text-align: right; } .tg-center { text-align: center; }
-.tg-bf { font-weight: bold; } .tg-it { font-style: italic; }
-.tg-table-plain { border-collapse: collapse; border-spacing: 0; font-size: 100%; font: inherit; }
-.tg-table-plain td, .tg-table-plain th { border: 1px #555 solid; padding: 10px; vertical-align: top; }
-</style>
-<table class="tg-table-plain">
-  <tr>
+<table >
+  <thead><tr>
     <th></th>
     <th>Linux</th>
+    <th>FreeBSD</th>
     <th>Mac</th>
     <th>Windows</th>
   </tr>
-  <tr class="tg-even">
+  </thead>
+  <tr >
     <td>Compiler</td>
     <td>gcc</td>
+    <td>gcc clang</td>
     <td>clang</td>
-    <td>msvc</td>
+    <td>msvc </td>
+  </tr>
+  <tr >
+    <td></td>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td>VS2008 <br>VS2010 <br>VS2012 <br>VS2013</td>
+  </tr>
+  <tr>
+    <td>Since</td>
+    <td></td>
+    <td>2014-01-01</td>
+    <td></td>
+    <td></td>
   </tr>
   <tr>
     <td></td>
     <td></td>
     <td></td>
-    <td>VS2008</td>
+    <td></td>
+    <td></td>
   </tr>
-  <tr class="tg-even">
+  <tr >
     <td></td>
     <td></td>
     <td></td>
-    <td>VS2010</td>
-  </tr>
-  <tr>
     <td></td>
     <td></td>
-    <td></td>
-    <td>VS2012</td>
-  </tr>
-  <tr class="tg-even">
-    <td></td>
-    <td></td>
-    <td></td>
-    <td>VS2013</td>
   </tr>
   <tr>
+    <td></td>
     <td></td>
     <td></td>
     <td></td>
@@ -59,14 +63,10 @@ That said, there are packages of prebuilt Hercules for many platforms.
 ## Cygwin
 Cygwin was the original development environment, but it is no longer supported though we try not to do anything to break it.
 ## FreeBSD
-Hyperion does not build on FreeBSD 9.1; it does not even configure at the 2013-12-16 level.
-
-The FreeBSD ports collection contains a patch to build Hercules 3.09, but that patch has not been rolled into the Hyperion repository.
-Perhaps it should be.
+The FreeBSD ports collection contains a patch to build Hercules 3.09.
 
 The major patch is to delete `ltdl.c` from `Makefile.in` as FreeBSD uses the standard unix dynamic loader. 
 
-Libtools: **Just say no!**
 ## Raspberry Pi
 There are reports of successful builds of unspecified releases.
 You really have to be an enthusiast to pursue this with the current raspberry hardware (2013).
