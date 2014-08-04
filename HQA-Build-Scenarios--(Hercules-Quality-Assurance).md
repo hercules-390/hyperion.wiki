@@ -4,7 +4,7 @@ The "Hercules Quality Assurance" Build Scenarios feature is designed to make it 
 
 The "HQA_H" header (also #included by the "HQAINC.H" header when "HAVE_HQA_H" is defined at build time) selects which of the predefined HQADEFS.H build scenarios you wish to test (build).  The "HQA.H" header is a header that you, the Hercules developer, must supply.  Hercules does not come with one.
 
-The idea is to be able to quickly and easily build various different "builds" of Hercules (each one using a different set of build options (i.e. each one with a different set of #define OPTION_XXX options defined)) _without_ having to modify the Hercules source code at all.  That is to say, The HQA (Hercules Quality Assurance) feature allows the developer to quickly and easily test different "builds" of Hercules without having to manually modify the Hercules source code.
+The idea is to be able to quickly and easily build various different "builds" of Hercules (each one using a different set of build options (i.e. each one with a different set of #define OPTION_XXX options defined)) _without_ having to modify the Hercules source code at all.  That is to say, The HQA (Hercules Quality Assurance) feature allows the developer to quickly and easily test different predefined "builds" of Hercules without having to manually modify the Hercules source code.
 
 ## How to use HQA ##
 
