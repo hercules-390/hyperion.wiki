@@ -26,5 +26,5 @@ Your HQA.H header then defines "HQA_SCENARIO" to the appropriate value to automa
 
 If none of the predefined set of Build Scenarios within the HQADEFS.H header suits your needs, then just #define whatever OPTION_XXXX build settings you need within your HQA.H header instead, leaving HQA_SCENARIO undefined or set to 0.
 
-Once your new build settings have been fully tested (not only to _build_ properly but also to _run_ properly too!) you are then strongly encouraged add your new set of build settings to the HQADEFS.H header as a new HQA_SCENARIO Build Scenario.
+Once your new build settings have been fully tested (not only to _build_ properly but also to _run_ properly too!) you are then strongly encouraged add your new set of build settings to the HQADEFS.H header as a new HQA_SCENARIO Build Scenario so that other developers may use it and/or test with it.
 
