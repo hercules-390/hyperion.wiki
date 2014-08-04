@@ -1,6 +1,6 @@
 ## Introduction ##
 
-The "Hercules Quality Assurance" build feature is designed to make it easier for Hercules developers to build Hercules using different predefined build settings called "Build Scenarios".  Each predefined Build Scenario is defined in the "HQADEFS.H" header which is automatically #included by the "HQAINC.H" header whenever the "HAVE_HQA_H" macros is defined at build time.
+The "Hercules Quality Assurance" Build Scenarios feature is designed to make it easier for Hercules developers to build Hercules using different predefined build settings called "Build Scenarios".  Each predefined Build Scenario is defined in the "HQADEFS.H" header which is automatically #included by the "HQAINC.H" header whenever the "HAVE_HQA_H" macros is defined at build time.
 
 The "HQA_H" header (also #included by the "HQAINC.H" header when "HAVE_HQA_H" is defined at build time) selects which of the predefined HQADEFS.H build scenarios you wish to test (build).  The "HQA.H" header is a header that you, the Hercules developer, must supply.  Hercules does not come with one.  This is on purpose.
 
