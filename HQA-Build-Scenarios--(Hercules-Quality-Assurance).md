@@ -18,7 +18,7 @@ On non-Windows, prefix your ./configure command with an appropriate HQA_DIR=/pat
 
 Your HQA.H header should then select the desired Build Scenario by appropriately #defining HQA_SCENARIO to the proper value. Refer to the HQADEFS.H header for the list of currently defined build scenarios.
 
-When Hercules is built, it checks to see if the HQA_DIR variable is defined and if so, checks further to see whether it contains a file called HQA.H or not.  If both conditions are true, then it defines the HAVE_HQA_H macro which causes the HQAINC.H header to automatically #include your HQA.H header.
+When Hercules is built, it checks to see if the HQA_DIR variable is defined and if so, checks further to see whether it contains a file called HQA.H or not.  If both conditions are true, then it defines the HAVE_HQA_H macro which causes the HQAINC.H header to automatically #include your HQA.H header when Hercules is built.
 
 Your HQA.H header then defines "HQA_SCENARIO" to the appropriate value to automatically select the proper build settings (called "Build Scenarios") within the HQADEFS.H header.
 
