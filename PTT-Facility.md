@@ -10,7 +10,7 @@ Thus, the PTT facility was created in an effort to instead simply gather debug i
 
 Using it is very simple.
 
-Simply insert 'PTT' macro statements at various key points in your logic that capture the values of key variables related to your problem, and then issue the 'ptt' panel command to activate them. Then, once the problem occurs, enter the 'ptt' command again to display trace table. Further details and examples are shown in the sections further below.
+Simply insert 'PTT' macro statements at various key points in your logic that capture the values of key variables related to your problem, and then issue the 'ptt' panel command to activate them. Then, once the problem occurs, enter the 'ptt' command again to display trace table
 
 The 'PTT' macro statements call a simple front-end function that checks to see whether the specified "event" (ptt trace class) matches any of the events (trace classes) currently being captured, and if so, adds a new entry to the internal wrap-around trace table. If it doesn't match, it returns immediately. In this way, the overhead involved in capturing an event is kept to the bare minimum so as to not significantly change the overall timing of things (which is what causes the Heisenbug to occur).
 
