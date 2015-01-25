@@ -36,16 +36,17 @@ Finally, once your problem occurs, enter the 'ptt' command by itself (with no ar
 
 <b>Usage notes</b>
 
-The message string associated with a ptt event is limited to 18 characters and <i>must</i> be a constant string value that does not ever change while tracing is active. This means you <i>CANNOT</i> (<i>must</i> not) use stack-based string values or non-stack-based values that are modified while tracing is active. The reason for this should be obvious: the trace table entry that is created does not contain a copy of the string but rather just a pointer to ths string. Thus, as soon as your function exits (or as soon as the string value is modified) the string will go out of scope and thus the pointer saved in the trace table will no longer be valid.
+The message string associated with a ptt event is limited to 18 characters and <i>must</i> be a constant string value that does not ever change while tracing is active. This means you <i>CANNOT</i> (<i>must</i> not) use stack-based string values or non-stack-based values that are modified while tracing is active. The reason for this should be obvious: the trace table entry that is created does not contain a copy of the string but rather just a pointer to this string. Thus, as soon as your function exits (or as soon as the string value is modified) the string will go out of scope and thus the pointer saved in the trace table will no longer be valid.
 
 The original code written by Greg defined the trace table entry with a string buffer in it that was simply filled (via strcpy) with the string value for the current entry, and while certainly safer, was changed to use a string pointer instead since it was felt making a copy of the string was too CPU intensive and caused the trace table entries themselves to be much larger than they would otherwise be, thus consuming more memory than was needed. This is not seen as a being a significant concern since PTT macro statements virtually <i>always</i> specify constant string values anyway.
 
-It should also be pointed out that while the facility was originally designed for catching race conditions, it does <i>not</i> need to be used for that. In fact, using it to simply "log" a significant event in your logic is probably the primary use of the facility. Case in point: notice the many "PTT_ERR" and "PTT_INF" statements sprinkled throughout Hecules code. These are non-race-condition events useful in explaining unusual guest behavior due to instructions "failing" with non-zero condition codes.
+It should also be pointed out that while the facility was originally designed for catching race conditions, it does <i>not</i> need to be used for that. In fact, using it to simply "log" a significant event in your logic is probably the primary use of the facility. Case in point: notice the many "PTT_ERR" and "PTT_INF" statements sprinkled throughout Hercules code. These are non-race-condition events useful in explaining unusual guest behavior due to instructions "failing" with non-zero condition codes.
 
 <b>Conclusion</b>
 
 The "Pthreads Table-based Tracing" (PTT) facility is a powerful debugging tool in the Hercules developer's arsenal and its use over message-based debugging techniques is strongly encouraged. Of course, message-based debugging techniques have their place too.
 
-But when you are trying to debug a heavily multi-threaded product such as Hercules is today, the PTT facility can prove to be invaluable in helping you track down otherwise hard to find inter-thread locking and syncronizations bugs (i.e. race conditions) that might otherwise be virtually impossible to find.
+But when you are trying to debug a heavily multi-threaded product such as Hercules is today, the PTT facility can prove to be invaluable in helping you track down otherwise hard to find inter-thread locking and synchronization bugs (i.e. race conditions) that might otherwise be virtually impossible to find.
 
 Happy hunting! :)
+
