@@ -27,7 +27,7 @@ When Hercules is built, it checks to see if the HQA_DIR variable is defined and 
 
 Your "hqa.h" header then defines "HQA_SCENARIO" to the appropriate value to automatically select the proper build settings (called "Build Scenarios") within the "hqadefs.h" header.
 
-Also note that while your HQA directory, if defined, <i>must</i> exist, the "hqa.h" header files does not. That is to say, it is <i>not</i> an error for the "hqa.h" header to not exist. It is only an error for the HQA <i>directory</i>, if defined, to not exist. Thus you can have a permanently defined HQA directory and only create an "hqa.h" header file within it whenever you need to.
+Also note that while your HQA directory, if defined, <i>must</i> exist, the "hqa.h" header file does not. That is to say, it is <i>not</i> an error for the "hqa.h" header to not exist. It is only an error for the HQA <i>directory</i>, if defined, to not exist. Thus you can have a permanently defined HQA directory and only create an "hqa.h" header file within it whenever you need to.
 
 ## Creating new Build Scenarios ##
 
