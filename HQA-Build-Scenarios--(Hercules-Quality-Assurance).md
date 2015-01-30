@@ -37,7 +37,7 @@ Once your new build settings have been fully tested (not only to _build_ properl
 
 ## Sample HQA files ##
 
-# Sample "hqa.h" header #
+### Sample "hqa.h" header ###
 
     ////////////////////////////////////////////////////////////////////////////
     //    Hercules Quality Assurance Build Configuration Testing Scenarios
@@ -72,7 +72,7 @@ Once your new build settings have been fully tested (not only to _build_ properl
 
     #endif /*_HQA_H_*/
 
-# Sample "HQA.msvc" include #
+### Sample "HQA.msvc" include ###
 
     #----------------------------------------------------------------------
     #  Hercules Quality Assurance Testing msvc build settings overrides
