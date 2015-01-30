@@ -35,3 +35,92 @@ If none of the predefined set of Build Scenarios within the "hqadefs.h" header s
 
 Once your new build settings have been fully tested (not only to _build_ properly but also to _run_ properly too!) you are then strongly encouraged add your new set of build settings to the "hqadefs.h" header as a new HQA_SCENARIO Build Scenario so that other developers may take advantage of it.
 
+## Sample HQA files ##
+
+# Sample "hqa.h" header #
+
+    ////////////////////////////////////////////////////////////////////////////
+    //    Hercules Quality Assurance Build Configuration Testing Scenarios
+    ////////////////////////////////////////////////////////////////////////////
+
+    #ifndef _HQA_H_
+    #define _HQA_H_
+
+    //#define HQA_SCENARIO  0   // (normal build)
+    //#define HQA_SCENARIO  1   // System/370 support only
+    //#define HQA_SCENARIO  2   // ESA/390 support only
+    //#define HQA_SCENARIO  3   // System/370 and ESA/390 support only
+    //#define HQA_SCENARIO  4   // zArchitecure and ESA/390 support only
+    //#define HQA_SCENARIO  5   // Windows, fthreads
+    //#define HQA_SCENARIO  6   // Windows, Posix threads
+    //#define HQA_SCENARIO  7   // Vista, fthreads
+    //#define HQA_SCENARIO  8   // Vista, Posix threads
+    //#define HQA_SCENARIO  9   // INLINE == forced inline
+    //#define HQA_SCENARIO  10  // INLINE == inline (just a suggestion)
+    //#define HQA_SCENARIO  11  // INLINE == null (compiler decides on own)
+    //#define HQA_SCENARIO  12  // With Shared Devices,    With Syncio
+    //#define HQA_SCENARIO  13  // Without Shared Devices, With Syncio
+    //#define HQA_SCENARIO  14  // With Shared Devices,    Without Syncio
+    //#define HQA_SCENARIO  15  // Without Shared Devices, Without Syncio
+    //#define HQA_SCENARIO  16  // Without Object Rexx
+    //#define HQA_SCENARIO  17  // Without Regina Rexx
+    //#define HQA_SCENARIO  18  // Without Object Rexx, Without Regina Rexx
+    //#define HQA_SCENARIO  19  // Without TCP keepalive support
+    //#define HQA_SCENARIO  20  // With Basic TCP keepalive support
+    //#define HQA_SCENARIO  21  // With Partial TCP keepalive support
+    //#define HQA_SCENARIO  22  // With Full TCP keepalive support
+
+    #endif /*_HQA_H_*/
+
+# Sample "HQA.msvc" include #
+
+    #----------------------------------------------------------------------
+    #  Hercules Quality Assurance Testing msvc build settings overrides
+    #----------------------------------------------------------------------
+
+    #----------------------------------------------------------------------
+    !IF 0   #             --- EXAMPLES ---
+    #----------------------------------------------------------------------
+
+    # You can display custom messages that appear near
+    # the very beginning of the build log if you want...
+
+    !MESSAGE  *
+    !MESSAGE  ***   My custom BUILD message    ***
+    !MESSAGE  *
+
+
+    # Normally you should NEVER override the VERSION string
+    # since it's important to be able to identify what git
+    # version your modifications are based on (if any)...
+
+    !IF 0
+    VERSION = \"My completely overridden VERSION string\"
+    !ENDIF
+
+
+    # But you MAY instead provide an additional custom build
+    # string to identify your own specific custom build...
+
+    CUSTOM_BUILD_STRING = "***  My custom BUILD string  ***"
+
+
+    # You can also override actual compiler settings used
+    # during the build too. To illustrate, instead of any
+    # warning aborting the build, let's make all warnings
+    # be actual warnings by removing the "/WX" option...
+
+    cflags  = $(cflags:/WX=)       # (in case /WX used)
+    cflags  = $(cflags:-WX=)       # (in case -WX used)
+
+    #----------------------------------------------------------------------
+    !ENDIF
+    #----------------------------------------------------------------------
+
+
+    # FishTest: maximum 3MB stack in 1MB increments
+    ##conlflags = $(conlflags) /STACK:3145728,1048576
+
+
+    # FishTest: Disable use of pre-compiler headers
+    ##use_pch_opt =
