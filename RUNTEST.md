@@ -2,6 +2,10 @@
 <h3 align=center>Low-level Test Cases</h3>
 
 
+<h6 align=center>(This is an edited copy of the runtest <a href="https://github.com/hercules-390/hyperion/blob/master/tests/README">README</a> which exists in the Hercules 'tests' sub-directory)</h6>
+
+&nbsp;
+
 The Hercules source code `tests` sub-directory contains test cases that are run by Hercules console
 commands.
 
@@ -9,8 +13,8 @@ commands.
 .tst
 ----
 
-Files that have a `tst` extension are to be run by the `runtest` or
-`runtest.cmd` shell script.  They are run and the Hercules console
+Files that have a `tst` extension are to be run by the [runtest](https://github.com/hercules-390/hyperion/blob/master/tests/runtest) or
+[runtest.cmd](https://github.com/hercules-390/hyperion/blob/master/tests/runtest.cmd) shell script.  They are run and the Hercules console
 output is then inspected for correctness by an automated rexx script.
 You can create .tst files either "by hand" or by assembly on a /360
 system (VM, MVS, DOS), then TEXT decks need to be processed into
@@ -92,7 +96,7 @@ In either case, `runtest` first creates a composite set of test cases
 (`allTests.testin` in the current working directory) and then invokes
 Hercules to run them using the configuration file `tests.conf` and the
 rc file just created.  When it completes, the console output
-(`allTests.out`) is then inspected by `redtest.rexx` and the results are
+(`allTests.out`) is then inspected by [redtest.rexx](https://github.com/hercules-390/hyperion/blob/master/tests/redtest.rexx) and the results are
 reported to the user.
 
 The runtest return code is the number of failed test cases.  A return
@@ -252,9 +256,9 @@ accomplishes nothing.
 
     *Timeout    A timeout is expected.  Do not use.
 
-`logicimm.tst` shows examples of all directives, except `*Key`, `*Prefix`,
-and `*Program`; see `sske.tst` for an example of `*Key` and `*Program`.  See
-`pr.tst` for `*Prefix`.  See `mainsize.tst` for conditional processing.
+[logicimm.tst](https://github.com/hercules-390/hyperion/blob/master/tests/logicimm.tst) shows examples of all directives, except `*Key`, `*Prefix`,
+and `*Program`; see [sske.tst](https://github.com/hercules-390/hyperion/blob/master/tests/sske.tst) for an example of `*Key` and `*Program`.  See
+[pr.tst](https://github.com/hercules-390/hyperion/blob/master/tests/pr.tst) for `*Prefix`.  See [mainsize.tst](https://github.com/hercules-390/hyperion/blob/master/tests/mainsize.tst) for conditional processing.
 
 Predefined variables are specified as arguments to `redtest.rexx` and
 extracted from the features message, `HHC01417I`.  When the `runtest`
