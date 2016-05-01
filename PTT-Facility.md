@@ -12,7 +12,7 @@ Using it is very simple.
 
 Simply insert `PTT` macro statements at various key points in your logic that capture the values of key variables related to your problem, and then issue the `ptt` panel command to activate them. Then, once the problem occurs, enter the `ptt` again but without any arguments to display trace table:
 
-```C
+```C++
 
     /* Switch architecture mode if appropriate */
     if(sysblk.arch_mode != regs->arch_mode)
@@ -74,13 +74,13 @@ Most of the PTT code is contained primarily within two files: `pttrace.h` and `p
 The `pttrace.h` header file `#defines` the trace classes as well as optional helper macros that simply invoke the primary `PTT` macro for the given trace class (making your resulting ptt statements less cumbersome):
 
 `ctc_lcs.c`:
-```C
+```C++
     #define PTT_DEBUG       PTT_LCS2        // LCS General Debugging (including
                                             // LCS device lock and event tracing)
 ```
 
 `ctc_lcs.c`:
-```C
+```C++
     PTT_DEBUG( "*HALT or CLEAR*", *pUnitStat, pDEVBLK->devnum, sCount );
 ```
 
@@ -90,7 +90,7 @@ The `pttrace.h` header file `#defines` the trace classes as well as optional hel
 ```
 
 `pttrace.h`:
-```C
+```C++
     /*-------------------------------------------------------------------*/
     /*                     PTT Trace Classes                             */
     /*-------------------------------------------------------------------*/
@@ -102,7 +102,7 @@ The `pttrace.h` header file `#defines` the trace classes as well as optional hel
 
 At the beginning of the `pttrace.c` source member you will see a "trace classes table" that associates a short character string with a given trace class. This table is used by the `ptt` panel command so it can translate your human readable request to activate a given trace class (or classes) into the required internal value. Just add a new entry to this table and you're almost done!
 
-```C
+```C++
     PTTCL      pttcltab[] =                 /* trace class names table   */
     {
         { "log"     , PTT_CL_LOG  , 0 },    /* Logger records            */
