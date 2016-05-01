@@ -1,5 +1,5 @@
-<h1 align=center>RUNTEST</h1>
-<h2 align=center>Low-level Test Cases</h2>
+<h2 align=center>RUNTEST</h2>
+<h3 align=center>Low-level Test Cases</h3>
 
 
 The Hercules source code `tests` sub-directory contains test cases that are run by Hercules console
