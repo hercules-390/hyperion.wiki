@@ -10,7 +10,7 @@ Thus, the PTT facility was created in an effort to instead simply gather debug i
 
 Using it is very simple.
 
-Simply insert `PTT` macro statements at various key points in your logic that capture the values of key variables related to your problem, and then issue the `ptt` panel command to activate them. Then, once the problem occurs, enter the `ptt` again but without any arguments to display trace table:
+Simply insert `PTT` macro statements at various key points in your logic that capture the values of key variables related to your problem, and then issue the `ptt` panel command to activate them. Then, once the problem occurs, enter the `ptt` command again but without any arguments to display trace table:
 
 ```C++
 
