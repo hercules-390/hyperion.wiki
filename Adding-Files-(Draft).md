@@ -1,6 +1,6 @@
 If you are updating existing files in Hyperion, great, and thanks.  
 
-At some point, though, you will need to add a file--C code, a header, and/or html.  Because Hyperion is built in a number of environments using different tools, You will need to add the file to the various configuration files that control the builds.  
+At some point, though, you will need to add a file--C code, a header, and/or html.  Because Hyperion is built in a number of environments using different tools, you will need to add the file to the various configuration files that control the builds.  
 
 Your new file will need to be added to all of the following files:
 
