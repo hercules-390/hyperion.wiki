@@ -29,6 +29,8 @@ File processing required to actually build Hercules Hyperion are in the various 
 
 #####makefile.am#
 
+Makefile.am is one of the files used by Automake, the build process Hercules employs for *nix systems.
+
 If there is no makefile.am in the directory to which you are adding a file, the parent directory should have one.  If not, then the parent of that directory.  
 
 The makefile.am file controls (at least) two things: what must be done to each file when the system is built, and which files must be included in any distribution built from the Hyperion repository.  Text files such as scripts, READMEs, and HTML must be included but need no build processing.  C files and headers require compilation.  
@@ -48,14 +50,29 @@ The filter controls both which files are visible in the Visual Studio solution e
 
 #####Hercules.vcxproj#
 
-The Hercules.vcxproj file contains the commands needed to the commands needed to create specific builds (debug, release, win32, 64-bit).  It also identifies the files that must be processed for an MSBuild of the project and the nature of the processing that must be done.  So the file needs to be named here even though MSBuild is note used.  
+The Hercules.vcxproj file, contains the commands needed to the commands needed to create specific builds (debug, release, win32, 64-bit) in the Visual Studio 2010 Integrated Development Environment.  It also identifies the files that must be processed for an MSBuild of the project and the nature of the processing that must be done.  So the file needs to be named here even though MSBuild is note used.  
+
+There are four <ItemGroup> sections, one for C Language compilations (.c files), one for C Includes (.h header files), one for Resource Compiler files (.rsc), and one for other files that are part of the Hercules project but do not require processing during a build (.html files, test scripts, _etc._)
+
+Add your new file to the correct group.  
 
 
 #####Hercules.vcxproj.filters#
 
-Filter definitions for the Visual C++ 2008 Integrated Development Environment.  The filter file controls both which files are visible in the Visual Studio solution explorer _and_ where those files appear in the hierarchy displayed by the Solution Explorer.  The filter file does not participate in either MSBuild or NMake.  
+Hercules.vcxproj.filters contains filter definitions for the Visual Studio 2010 Integrated Development Environment.  The filter file controls both which files are visible in the Visual Studio solution explorer _and_ where those files appear in the hierarchy displayed by the Solution Explorer.  The Visual Studio 2010 filter file does not participate in either MSBuild or NMake.  
 
 You'll need to add your file in the appropriate <filter></filter> section.  
 
 
 #####Hercules_vs2012.vcxproj#
+
+The Hercules_vs2012.vcxproj file contains the commands needed to the commands needed to create specific builds (debug, release, win32, 64-bit) in the Visual Studio 2012 Integrated Development Environment (IDE).  It also identifies the files that must be processed for an MSBuild of the project and the nature of the processing that must be done.  So the file needs to be named here even though MSBuild is note used.  
+
+The VS 2012 IDE apparently does not use or support a filter file.
+
+The Hercules_vs2012.vcxproj file is also used by the Visual Studio 2015 IDE.  Conversion to VS 2015 formats is not required.  
+
+There are four <ItemGroup> sections, one for C Language compilations (.c files), one for C Includes (.h header files), one for Resource Compiler files (.rsc), and one for other files that are part of the Hercules project but do not require processing during a build (.html files, test scripts, _etc._)
+
+Add your new file to the correct group.  
+
