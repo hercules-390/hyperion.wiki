@@ -50,7 +50,7 @@ The filter controls both which files are visible in the Visual Studio solution e
 
 #####Hercules.vcxproj#
 
-The Hercules.vcxproj file, contains the commands needed to the commands needed to create specific builds (debug, release, win32, 64-bit) in the Visual Studio 2010 Integrated Development Environment.  It also identifies the files that must be processed for an MSBuild of the project and the nature of the processing that must be done.  The file needs to be named here even though MSBuild is note used.  
+The Hercules.vcxproj file, contains the commands needed to the commands needed to create specific builds (debug, release, win32, 64-bit) in the Visual Studio 2010 Integrated Development Environment.  It also identifies the files that must be processed for an MSBuild of the project and the nature of the processing that must be done.  The file needs to be named here even though MSBuild is not used.  
 
 There are four <ItemGroup> sections, one for C Language compilations (.c files), one for C Includes (.h header files), one for Resource Compiler files (.rsc), and one for other files that are part of the Hercules project but do not require processing during a build (.html files, test scripts, _etc._)
 
