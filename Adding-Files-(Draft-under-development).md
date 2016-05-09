@@ -2,19 +2,36 @@ If you are updating existing files in Hyperion, great, and thanks.
 
 At some point, though, you will need to add a file--C code, a header, and/or html.  Because Hyperion is built in a number of environments using different tools, You will need to add the file to the various configuration files that control the builds.  
 
-Your new file will need to be added to the following files:
+Your new file will need to be added to all of the following files:
 
++ Various files with extension .msvc - The files that control Windows builds 
 + makefile.am - The *nix automake control file, in the directory to which the file was added.  
 + Hercules.vcproj - The Visual Studio 2008 project file 
 + Hercules.vcxproj - The Visual Studio 2010 project file
 + Hercules.vcxproj.filters - The Visual Studio 2010 project filter file
-+ Hercules_vs2012.vcxproj - The Visual Studio 2012 project file
++ Hercules_vs2012.vcxproj - The Visual Studio 2012 project file.  There is no VS2012 project filter file.
 
-If your new file must be compiled, additional code will need to be added to the various files in the msvc.makefile.includes directory to ensure that the object is compiled.  Your new C program will certainly need to be added to OBJ_CODE.msvc, and you may need to add things to MOD_RULES1.msvc (resource files, special compilation rules) and MOD_RULES2.msvc (DLLs and utilities).  Precise guidance would depend on the circumstances of your file, so you'll just have to figure it out.  
+
+#####Files with extension .msvc#
+
+If your new file must be compiled, linked, or otherwise included in Hercules modules, you will need to add it to one or more the various files in the msvc.makefile.includes directory to ensure that the object is compiled.  Your new C program will certainly need to be added to OBJ_CODE.msvc, and you may need to add things to MOD_RULES1.msvc and MOD_RULES2.msvc.  Precise guidance would depend on the circumstances of your file, so you'll just have to figure it out.  Here is a brief summary of the .msvc files, in the order they are processed during a Windows build.
+
++ **MODULES.msvc** - Identifies load modules and .DLL files created during the build.
++ **OBJ_CODE.msvc** - Controls compilation of most .c modules.  
++ **MOD_RULES1.msvc** - Compiles resource headers, pre-compiled c Headers, and a few routines that must compile separately.  
++ **MOD_RULES2.msvc** - Creates load modules, DLLs, and sundry other bits.  
+
+There are other .msvc files.  Review them to see what they do, but you generally will not have to change them when you add a file to the project.
+
+NMake is used for builds and is supported in Visual Studio 2008 and 2010, and works in Visual Studio 2010, 2012, and 2015.
+File processing required to actually build Hercules Hyperion are in the various makefile command lists and .msvc files.  Hercules does not use MSBuild for builds under Windows because some development takes place in Visual Studio 2008, which does not support MSBuild.  
+
 
 #####makefile.am#
 
-If there is no makefile.am in the directory to which you are adding a file, the parent directory should have one.  If not, then the parent of that directory.  The makefile.am file controls (at least) two things: what must be done to each file when the system is built, and which files must be included in any distribution built from the Hyperion repository.  Text files such as scripts, READMEs, and HTML must be included but need no build processing.  C files and headers require compilation.  
+If there is no makefile.am in the directory to which you are adding a file, the parent directory should have one.  If not, then the parent of that directory.  
+
+The makefile.am file controls (at least) two things: what must be done to each file when the system is built, and which files must be included in any distribution built from the Hyperion repository.  Text files such as scripts, READMEs, and HTML must be included but need no build processing.  C files and headers require compilation.  
 
 It is difficult to provide precise guidance on where you must add your new file; each makefile.am implements very specific build requirements for the files it builds.  One approach is to review statements for similar files (header, C code, HTML, images), and append your new file(s) as needed.
 
@@ -22,10 +39,23 @@ Ultimately, though, you will have to "figure it out;" you are a developer after 
 
 #####Hercules.vcproj#
 
-The vcproj file contains the commands needed to create specific builds (debug, release, win32, 64-bit) and filter definitions for the Visual C++ Integrated development environment.  File processing required to actually build Hercules Hyperion are in the various makefile command lists and not in Hercules.vcproj.  
+The Hercules.vcproj file contains the commands needed to create specific builds (debug, release, win32, 64-bit) and filter definitions for the Visual C++ 2008 Integrated Development Environment.  File processing required to actually build Hercules Hyperion are in the various makefile command lists and not in Hercules.vcproj.  
 
 You'll need to add your file in the appropriate <filter></filter> section.  
 
+The filter controls both which files are visible in the Visual Studio solution explorer _and_ where those files appear in the hierarchy displayed by the Solution Explorer. 
+
+
 #####Hercules.vcxproj#
+
+The Hercules.vcxproj file contains the commands needed to the commands needed to create specific builds (debug, release, win32, 64-bit).  It also identifies the files that must be processed for an MSBuild of the project and the nature of the processing that must be done.  So the file needs to be named here even though MSBuild is note used.  
+
+
 #####Hercules.vcxproj.filters#
+
+Filter definitions for the Visual C++ 2008 Integrated Development Environment.  The filter file controls both which files are visible in the Visual Studio solution explorer _and_ where those files appear in the hierarchy displayed by the Solution Explorer.  The filter file does not participate in either MSBuild or NMake.  
+
+You'll need to add your file in the appropriate <filter></filter> section.  
+
+
 #####Hercules_vs2012.vcxproj#
