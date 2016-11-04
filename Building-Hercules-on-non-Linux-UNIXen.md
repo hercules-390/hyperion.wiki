@@ -1,11 +1,7 @@
-These notes were made from my experience with FreeBSD. 
-# make
-You need to install GNU `make`. 
-On FreBSD it is in the ports collection and gets installed as gmake.
-On others distributions you might need to compile it from the source.
+# FreeBSD
 
-If the system supplies its own `make` command, create an alias in the profile of the user that will be compiling Hercules:
+These notes were made from my experience with FreeBSD 9.1 and 10.2.
+ 
+You need to install the `autoconf` and `automake` packages/ports to be able to run `autogen.sh`
 
-<pre>
-alias make='gmake'
-</pre>
+If you get a message about `aclocal` missing, you forgot `automake`.
