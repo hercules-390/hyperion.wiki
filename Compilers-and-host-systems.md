@@ -14,8 +14,8 @@ Several other distributions and dialects provide pre-packaged Hercules binaries.
   </thead>
   <tr >
     <td>Compiler</td>
-    <td>gcc</td>
-    <td>gcc</td>
+    <td>gcc/clang</td>
+    <td>gcc/clang</td>
     <td>clang</td>
     <td>msvc </td>
   </tr>
