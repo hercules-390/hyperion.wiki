@@ -1,7 +1,8 @@
 # Supported environments
 The operating systems on which the Hyperion repository can be built without additional patches and run are 
-Linux, FreeBSD, Mac, and Windows.
-Several other distributions and dialects provide pre-packaged Hercules binaries. 
+Linux, FreeBSD, Mac, and Windows.  Cross-compilation for the Raspberry Pi also exists.
+
+Several other distributions and dialects provide pre-packaged Hercules binaries, usually significantly downlevel from the codebase here. 
 
 <table >
   <thead><tr>
