@@ -12,7 +12,7 @@ Your new file will need to be added to all of the following files:
 + Hercules_vs2012.vcxproj - The Visual Studio 2012 project file.  There is no VS2012 project filter file.
 
 
-#####Files with extension .msvc#
+### Files with extension .msvc
 
 If your new file must be compiled, linked, or otherwise included in Hercules modules, you will need to add it to one or more of the various files in the msvc.makefile.includes directory to ensure that your new object is compiled.  Your new C program will certainly need to be added to OBJ_CODE.msvc, and you may need to add things to MOD_RULES1.msvc and MOD_RULES2.msvc.  Precise guidance would depend on the circumstances of your file, so you'll just have to figure it out.  Here is a brief summary of the .msvc files, in the order they are processed during a Windows build.
 
@@ -27,7 +27,7 @@ NMake is used for builds and is supported in Visual Studio 2008 and 2010, and wo
 File processing required to actually build Hercules Hyperion are in the various makefile command lists and .msvc files.  Hercules does not use MSBuild for builds under Windows because some development takes place in Visual Studio 2008, which does not support MSBuild.  
 
 
-#####makefile.am#
+### makefile.am
 
 Makefile.am is one of the files used by Automake, the build process Hercules employs for *nix systems.
 
@@ -39,7 +39,7 @@ It is difficult to provide precise guidance on where you must add your new file;
 
 Ultimately, though, you will have to "figure it out;" you are a developer after all.  [This author's expertise in makefile.am is pretty limited, and my specific advice may well be wrong.  You will do better.]  And the developers forum is a resource you can use.  
 
-#####Hercules.vcproj#
+### Hercules.vcproj
 
 The Hercules.vcproj file contains the commands needed to create specific builds (debug, release, win32, 64-bit) and filter definitions for the Visual C++ 2008 Integrated Development Environment.  File processing required to actually build Hercules Hyperion are in the various makefile command lists and .msvc files and not in Hercules.vcproj.  
 
@@ -48,7 +48,7 @@ You'll need to add your file in the appropriate <filter></filter> section.
 The filter controls both which files are visible in the Visual Studio solution explorer _and_ where those files appear in the hierarchy displayed by the Solution Explorer. 
 
 
-#####Hercules.vcxproj#
+### Hercules.vcxproj
 
 The Hercules.vcxproj file, contains the commands needed to the commands needed to create specific builds (debug, release, win32, 64-bit) in the Visual Studio 2010 Integrated Development Environment.  It also identifies the files that must be processed for an MSBuild of the project and the nature of the processing that must be done.  The file needs to be named here even though MSBuild is not used.  
 
@@ -57,14 +57,14 @@ There are four <ItemGroup> sections, one for C Language compilations (.c files),
 Add your new file to the correct group.  
 
 
-#####Hercules.vcxproj.filters#
+### Hercules.vcxproj.filters
 
 Hercules.vcxproj.filters contains filter definitions for the Visual Studio 2010 Integrated Development Environment.  The filter file controls both which files are visible in the Visual Studio solution explorer _and_ where those files appear in the hierarchy displayed by the Solution Explorer.  The Visual Studio 2010 filter file does not participate in either MSBuild or NMake.  
 
 You'll need to add your file in the appropriate <filter></filter> section.  
 
 
-#####Hercules_vs2012.vcxproj#
+### Hercules_vs2012.vcxproj
 
 The Hercules_vs2012.vcxproj file contains the commands needed to the commands needed to create specific builds (debug, release, win32, 64-bit) in the Visual Studio 2012 Integrated Development Environment (IDE).  It also identifies the files that must be processed for an MSBuild of the project and the nature of the processing that must be done.  So the file needs to be named here even though MSBuild is note used.  
 
